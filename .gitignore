@@ -1,3 +1,7 @@
 __pycache__/
-
+.venv/
 .DS_Store
+train_data/
+data/
+archive/
+

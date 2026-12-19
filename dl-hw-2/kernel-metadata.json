@@ -1,0 +1,13 @@
+{
+  "id": "rotemsemah/dl-hw2",
+  "title": "dl-hw2",
+  "code_file": "hw2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["rotemsemah/cityscapes"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

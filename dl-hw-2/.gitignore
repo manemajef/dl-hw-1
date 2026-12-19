@@ -1,0 +1,7 @@
+# data and run artifacts (large, regenerable)
+data/
+outputs/
+results/
+runs/
+*.pt
+.ipynb_checkpoints/
