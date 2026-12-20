@@ -1,25 +1,30 @@
 # DL HW2 — DeepLabV3 on Cityscapes
 
-Fine-tuning torchvision's `deeplabv3_resnet50` on Cityscapes. Submission: `hw2.ipynb`.
+Open `hw2.ipynb` from the project directory. The setup cell controls training.
 
-## Layout
+| Environment | Behavior |
+| --- | --- |
+| Local | Load `results/best.pt` and `results/history.json`. Evaluate on `data/cityscapes/`. |
+| Kaggle with CUDA and `TRAIN = True` | Fine-tune the pretrained model and save the best weights and history in `/kaggle/working`. |
+| Kaggle with `TRAIN = False` or without CUDA | Load a previous run from Kaggle inputs. |
 
-- `hw2.ipynb` — the notebook (runs locally as a smoke test, fully on Kaggle)
-- `kernel-metadata.json` — Kaggle kernel config (GPU + the `rotemsemah/cityscapes` dataset)
-- `data/cityscapes/` — local dataset (train + val), gitignored; `data/_test_out/` holds the unused test split
-- `outputs/` — local run outputs, gitignored
-- `docs/` — assignment and DeepLabV3 paper
-- `archive/` — earlier attempts
+For evaluation on Kaggle, attach the Cityscapes dataset and exactly one previous run containing both `best.pt` and `history.json` in the same directory. The default `kernel-metadata.json` attaches only Cityscapes.
 
-## Workflow
+Run all cells to recompute validation scores and the three examples. Plots are saved in `results/` locally or `/kaggle/working/` on Kaggle.
+
+## Kaggle CLI
+
+With `TRAIN = True` and GPU enabled in `kernel-metadata.json`, run
 
 ```bash
-# 1. local smoke test: run the notebook (8 images, 1 epoch, MPS)
-# 2. full run on Kaggle
 kaggle kernels push
 kaggle kernels status rotemsemah/dl-hw2
-# 3. download the executed notebook, best.pt and history.json
-kaggle kernels output rotemsemah/dl-hw2 -p results
 ```
 
-To re-run evaluation and plots without training, set `train=False` in the config and point `out_dir` at the folder with `best.pt` and `history.json`.
+Download completed outputs to a separate directory to preserve the current local run.
+
+```bash
+kaggle kernels output rotemsemah/dl-hw2 -p runs/new
+```
+
+To evaluate the new run locally, keep a backup of the previous results and put the matching weights and history in `results/`.
