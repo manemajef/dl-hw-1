@@ -12,6 +12,18 @@ For evaluation on Kaggle, attach the Cityscapes dataset and exactly one previous
 
 Run all cells to recompute validation scores and the three examples. Plots are saved in `results/` locally or `/kaggle/working/` on Kaggle.
 
+## Training and evaluation
+
+The first epoch updates only the two new classifiers. Up to 16 full fine-tuning epochs follow, with frozen BatchNorm statistics and trainable affine parameters. The notebook estimates whether another epoch will fit within four hours, reserving ten minutes for final evaluation and plots. This estimate depends on GPU speed.
+
+Training uses 512×1024 crops. Validation uses 768×1536 images and resizes logits to the original 1024×2048 masks before argmax. Re-evaluate both checkpoints with this protocol before comparing mIoU. The original 66.61% used smaller masks.
+
+- `probe.pt` contains the model after linear probing.
+- `best.pt` contains the highest validation mIoU checkpoint across both stages.
+- `history.json` records stage, epoch, training loss, validation metrics and elapsed minutes.
+- `training_curves.png` and `predictions.png` contain the figures.
+- The original run is backed up locally in `archive/baseline-0666/results/`. Checkpoints are ignored by Git.
+
 ## Kaggle CLI
 
 With `TRAIN = True` and GPU enabled in `kernel-metadata.json`, run
